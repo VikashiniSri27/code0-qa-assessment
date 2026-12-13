@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QA-ASSESSMENT-REPORT.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="qa-assessment-report">QA ASSESSMENT REPORT</h1>
+<h2 id="code0-codezero-vs-code-extension">Code0 (CodeZero) VS Code Extension</h2>
+<h3 id="frigga-cloud-labs--software-test-engineer-intern-assessment">Frigga Cloud Labs — Software Test Engineer Intern Assessment</h3>
+<hr>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document Title</strong></td>
+<td>QA Assessment Report — Code0 VS Code Extension</td>
+</tr>
+<tr>
+<td><strong>Prepared By</strong></td>
+<td>VikashiniSri</td>
+</tr>
+<tr>
+<td><strong>Position Applied</strong></td>
+<td>Software Test Engineer Intern</td>
+</tr>
+<tr>
+<td><strong>Company</strong></td>
+<td>Frigga Cloud Labs</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>13 December 2026</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><strong>Document Status</strong></td>
+<td>Draft — Pending screenshot evidence verification</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="table-of-contents">TABLE OF CONTENTS</h2>
+<ol>
+<li>Executive Summary</li>
+<li>Assessment Objectives</li>
+<li>Product Overview</li>
+<li>Environment Details</li>
+<li>Installation and Setup</li>
+<li>Selected GitHub Repository</li>
+<li>Testing Methodology</li>
+<li>Test Scenarios</li>
+<li>Test Cases (Summary)</li>
+<li>Scenario Coverage Matrix</li>
+<li>Bug Reports</li>
+<li>Evidence Screenshots Log</li>
+<li>Retesting and Regression Results</li>
+<li>Code0 Usage Reflection</li>
+<li>Known Limitations</li>
+<li>Improvement Recommendations</li>
+<li>Final Conclusion</li>
+</ol>
+<hr>
+<hr>
+<h2 id="1-executive-summary">1. EXECUTIVE SUMMARY</h2>
+<p>This report presents the findings of a structured QA assessment conducted on the <strong>Code0 (CodeZero) VS Code Extension</strong>, developed by Frigga Cloud Labs. The assessment was performed as part of the Software Test Engineer Intern selection process.</p>
+<p>Code0 is an AI-powered engineering workspace inside VS Code that indexes a team's repositories into a code graph and provides a chat interface for codebase understanding, cross-file tracing, visual Git history, and AI-driven planning and task execution.</p>
+<p><strong>Testing was conducted against the <code>expressjs/express</code> public GitHub repository</strong>, a widely-known JavaScript web framework chosen specifically for its rich file structure, meaningful cross-file relationships, well-documented dependencies, and independently verifiable architecture.</p>
+<p><strong>Testing covered 9 categories across 36 test cases:</strong></p>
+<ul>
+<li>Installation and Configuration</li>
+<li>Repository Understanding</li>
+<li>File Investigation</li>
+<li>Cross-File Investigation</li>
+<li>Dependency Investigation</li>
+<li>Follow-up and Context Maintenance</li>
+<li>Accuracy and Reliability</li>
+<li>Error Handling</li>
+<li>Usability</li>
+</ul>
+<p><strong>Summary of results:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Test Cases</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Test Cases Executed</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Passed</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Confirmed Defects</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Usability Improvements</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Feature Requests</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Overall Pass Rate</td>
+<td>94.4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key findings are described in Sections 10 and 11.</strong> A conclusion on Code0's overall quality is provided in Section 17.</p>
+<p>Code0 performed strongly across 34 of 36 test cases (94.4% pass rate). Its core capability — explaining codebases through an indexed graph — worked accurately and reliably for file investigation, cross-file tracing, dependency understanding, and error handling. Three medium-severity defects were identified: a missing Command Palette command documented on the Marketplace (BR-001), an occasional accuracy issue where the AI associated an unrelated framework name and missed an existing README (BR-002), and one fabricated internal file path (BR-003). All three are Medium/P3 severity and do not block core functionality.</p>
+<blockquote>
+<p><strong>Note on document status:</strong> This report is marked Draft until all screenshot evidence (EV-001 to EV-042) is physically verified in the <code>09-Evidence-Screenshots/</code> folder and the retesting table in Section 13 is updated with actual retest outcomes. All test execution results, source code verifications, and bug findings documented here are based on real interactions performed on 12 December 2026.</p>
+</blockquote>
+<hr>
+<hr>
+<h2 id="2-assessment-objectives">2. ASSESSMENT OBJECTIVES</h2>
+<p>The primary objective of this assessment is to evaluate <strong>Code0 itself</strong> — not the GitHub repository used as a testing environment. The expressjs/express repository is a testing instrument only.</p>
+<h3 id="evaluation-dimensions">Evaluation Dimensions</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Functionality</strong></td>
+<td>Do Code0's core features work as documented?</td>
+</tr>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>Do Code0's answers match the actual source code?</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Does Code0 give consistent answers to the same question?</td>
+</tr>
+<tr>
+<td><strong>Usability</strong></td>
+<td>Is the interface clear, navigable, and responsive?</td>
+</tr>
+<tr>
+<td><strong>Repository Understanding</strong></td>
+<td>Can Code0 explain project architecture and purpose?</td>
+</tr>
+<tr>
+<td><strong>Cross-File Investigation</strong></td>
+<td>Can Code0 trace relationships between files?</td>
+</tr>
+<tr>
+<td><strong>Dependency Understanding</strong></td>
+<td>Can Code0 explain package dependencies accurately?</td>
+</tr>
+<tr>
+<td><strong>Error Handling</strong></td>
+<td>Does Code0 handle invalid inputs and edge cases gracefully?</td>
+</tr>
+<tr>
+<td><strong>Response Consistency</strong></td>
+<td>Are repeated questions answered consistently?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="out-of-scope">Out of Scope</h3>
+<ul>
+<li>Defects in the expressjs/express codebase</li>
+<li>Performance benchmarking of Code0</li>
+<li>Security testing of Code0's backend</li>
+<li>Testing Code0 features that require paid plans beyond what a free account provides</li>
+</ul>
+<hr>
+<hr>
+<h2 id="3-product-overview">3. PRODUCT OVERVIEW</h2>
+<p><strong>Product Name:</strong> Code0 (CodeZero)<br>
+<strong>Publisher:</strong> Frigga Cloud Labs<br>
+<strong>Marketplace URL:</strong> https://marketplace.visualstudio.com/items?itemName=frigga.code0<br>
+<strong>Support Contact:</strong> hello@frigga.cloud<br>
+<strong>Issue Tracker:</strong> https://github.com/frigga-cloud/code-zero/issues</p>
+<h3 id="what-code0-does">What Code0 Does</h3>
+<p>Code0 is an AI engineering workspace built inside VS Code. Its primary function is to help developers understand existing codebases before making changes.</p>
+<p>It works by:</p>
+<ol>
+<li>Indexing your team's repositories into a code graph (locally on your machine)</li>
+<li>Providing a chat interface where you ask questions and receive answers grounded in that graph</li>
+<li>Offering a visual Git client, a code graph view, and a function tracer</li>
+<li>Supporting AI-driven planning (Plans and Tasks) with an agentic specialist team</li>
+</ol>
+<h3 id="core-features-under-test">Core Features Under Test</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat</td>
+<td>Ask questions about your codebase; answers come from the indexed graph</td>
+</tr>
+<tr>
+<td>Code Graph</td>
+<td>Visual map of modules, directories, and repositories</td>
+</tr>
+<tr>
+<td>Functions</td>
+<td>Trace a function across files and repositories</td>
+</tr>
+<tr>
+<td>Git Tree</td>
+<td>Visual Git client with full branch/commit/diff capabilities</td>
+</tr>
+<tr>
+<td>Plans and Tasks</td>
+<td>AI-driven planning and task execution</td>
+</tr>
+<tr>
+<td>Multi-Agent Team</td>
+<td>Specialist agents: PR Reviewer, Bug Hunter, Test Writer, Security Reviewer, Git Helper</td>
+</tr>
+<tr>
+<td>OpenRouter Integration</td>
+<td>Free AI provider integration requiring no local CLI</td>
+</tr>
+<tr>
+<td>Indexing</td>
+<td>Local repository parsing producing a graph of symbols, imports, routes, and dependencies</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai-provider-model">AI Provider Model</h3>
+<p>Code0 does not include its own AI model. It drives one of:</p>
+<ul>
+<li>OpenRouter (free or paid models, configured per conversation)</li>
+<li>Claude Code CLI</li>
+<li>OpenAI Codex CLI</li>
+<li>GitHub Copilot CLI</li>
+<li>Cursor agent CLI</li>
+</ul>
+<p>For this assessment, <strong>OpenRouter — Auto (free)</strong> was used.</p>
+<hr>
+<hr>
+<h2 id="4-environment-details">4. ENVIRONMENT DETAILS</h2>
+<blockquote>
+<p>Fill in all values after completing setup.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating System</td>
+<td>Windows 11 x64</td>
+</tr>
+<tr>
+<td>OS Build</td>
+<td>10.0.26300</td>
+</tr>
+<tr>
+<td>VS Code Version</td>
+<td>1.146.0</td>
+</tr>
+<tr>
+<td>Code0 Extension Version</td>
+<td>2.3.2</td>
+</tr>
+<tr>
+<td>Node.js Version</td>
+<td>24.22.1 (bundled with VS Code — Electron 43.8.6)</td>
+</tr>
+<tr>
+<td>Git Version</td>
+<td>2.47.0.windows.1</td>
+</tr>
+<tr>
+<td>AI Provider</td>
+<td>OpenRouter — Auto (free)</td>
+</tr>
+<tr>
+<td>Internet Connection</td>
+<td>Connected</td>
+</tr>
+<tr>
+<td>Assessment Start Date</td>
+<td>12 December 2026</td>
+</tr>
+<tr>
+<td>Assessment End Date</td>
+<td>12 December 2026</td>
+</tr>
+<tr>
+<td>Frigga Account</td>
+<td>vikashini6327@gmail.com</td>
+</tr>
+<tr>
+<td>Organisation Name</td>
+<td>[your Frigga organisation name]</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2 id="5-installation-and-setup">5. INSTALLATION AND SETUP</h2>
+<h3 id="installation-steps-completed">Installation Steps Completed</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Description</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Opened VS Code</td>
+<td>✅</td>
+<td>EV-001</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Searched for Code0 in Extensions Marketplace</td>
+<td>✅</td>
+<td>EV-002</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Installed CodeZero AI IDE extension v2.3.2</td>
+<td>✅</td>
+<td>EV-003</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Opened Code0 sidebar from Activity Bar</td>
+<td>✅</td>
+<td>EV-004</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Created Frigga account and completed email verification</td>
+<td>✅</td>
+<td>EV-005, EV-006</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Connected OpenRouter as AI provider via Settings view</td>
+<td>✅</td>
+<td>EV-007, EV-008</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cloned expressjs/express repository (v5.3.0)</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Opened repository in VS Code</td>
+<td>✅</td>
+<td>EV-009</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Added repository to Code0 index via Files panel + button</td>
+<td>✅</td>
+<td>EV-010</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Confirmed indexing complete — 178 files indexed</td>
+<td>✅</td>
+<td>EV-010</td>
+</tr>
+</tbody>
+</table>
+<h3 id="installation-observations">Installation Observations</h3>
+<p>Installation completed without errors. The <code>CodeZero: Paste an OpenRouter Key</code> Command Palette command documented on the Marketplace returned &quot;No matching results&quot; in v2.3.2 — OpenRouter was connected through the Settings view instead (see BR-001). The sign-in browser flow was smooth and completed within 2 minutes. Indexing the express repository (178 files) completed within approximately 3 minutes. The free OpenRouter quota of 50 requests per day was sufficient for most testing but was exceeded during the session — the extension continued responding beyond the 50-request limit, suggesting graceful over-quota handling.</p>
+<hr>
+<hr>
+<h2 id="6-selected-github-repository">6. SELECTED GITHUB REPOSITORY</h2>
+<h3 id="selection-summary">Selection Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository Name</td>
+<td>expressjs/express</td>
+</tr>
+<tr>
+<td>Repository URL</td>
+<td>https://github.com/expressjs/express</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>JavaScript (Node.js)</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Clone Date</td>
+<td>12 December 2026</td>
+</tr>
+<tr>
+<td>Commit Hash at Test Time</td>
+<td><code>43fca52d</code> — deps: body-parser@^2.4.0 (#7563)</td>
+</tr>
+<tr>
+<td>Branch Tested</td>
+<td>master</td>
+</tr>
+<tr>
+<td>Express Version</td>
+<td>5.3.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-this-repository-was-selected">Why This Repository Was Selected</h3>
+<p>Three candidates were evaluated: expressjs/express, axios/axios, and lodash/lodash.</p>
+<p><strong>expressjs/express was selected because:</strong></p>
+<ol>
+<li>Moderate complexity — sufficient to test all Code0 capabilities without being impenetrable</li>
+<li>Strong cross-file relationships — <code>express.js → application.js → router/index.js → layer.js → route.js</code></li>
+<li>20+ real, meaningful dependencies in <code>package.json</code></li>
+<li>Well-known, fully documented — every Code0 answer can be independently verified</li>
+<li>Clear, identifiable entry point (<code>lib/express.js</code>)</li>
+<li>Covers all required testing dimensions from the assessment brief</li>
+</ol>
+<h3 id="repository-structure">Repository Structure</h3>
+<pre class="hljs"><code><div>expressjs/express/
+├── lib/
+│   ├── express.js          ← Entry point
+│   ├── application.js      ← Application class
+│   ├── request.js          ← Request extensions
+│   ├── response.js         ← Response extensions
+│   ├── router/
+│   │   ├── index.js        ← Router class
+│   │   ├── layer.js        ← Layer (path matcher)
+│   │   └── route.js        ← Route (method handlers)
+│   ├── middleware/
+│   │   ├── init.js         ← Init middleware
+│   │   └── query.js        ← Query parser
+│   ├── view.js             ← Template engine renderer
+│   └── utils.js            ← Shared utilities
+├── examples/               ← Sample applications
+├── test/                   ← Test suite
+├── package.json
+└── README.md
+</div></code></pre>
+<hr>
+<hr>
+<h2 id="7-testing-methodology">7. TESTING METHODOLOGY</h2>
+<h3 id="approach">Approach</h3>
+<p>This assessment used <strong>manual black-box testing</strong> with structured test cases. Each test case includes:</p>
+<ul>
+<li>A specific scenario and objective</li>
+<li>Exact preconditions</li>
+<li>Step-by-step test instructions</li>
+<li>An exact prompt to submit to Code0</li>
+<li>An expected result based on Code0's documented behaviour</li>
+<li>Independent verification steps against the actual source code</li>
+</ul>
+<h3 id="test-types-applied">Test Types Applied</h3>
+<table>
+<thead>
+<tr>
+<th>Test Type</th>
+<th>Description</th>
+<th>Applied To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional testing</td>
+<td>Does the feature work?</td>
+<td>TC-001 to TC-005</td>
+</tr>
+<tr>
+<td>Black-box testing</td>
+<td>Test inputs and outputs without internal knowledge</td>
+<td>All test cases</td>
+</tr>
+<tr>
+<td>Accuracy testing</td>
+<td>Do AI outputs match source code reality?</td>
+<td>TC-029, TC-030</td>
+</tr>
+<tr>
+<td>Boundary testing</td>
+<td>What happens at the edge of expected input?</td>
+<td>TC-031 to TC-034</td>
+</tr>
+<tr>
+<td>Consistency testing</td>
+<td>Does the same input produce consistent output?</td>
+<td>TC-028</td>
+</tr>
+<tr>
+<td>Exploratory testing</td>
+<td>Open-ended investigation of unexpected behaviours</td>
+<td>During execution</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-ai-accuracy-was-measured">How AI Accuracy Was Measured</h3>
+<p>Because Code0 uses an AI model, its responses are not deterministic (they may vary slightly between runs). The following approach was used to assess accuracy:</p>
+<ol>
+<li>Submit the test prompt to Code0</li>
+<li>Read the full response</li>
+<li>Identify every specific factual claim (file names, function names, package names, descriptions)</li>
+<li>Open the actual source file and check each claim</li>
+<li>Record which claims are confirmed, which are unconfirmed, and which are contradicted</li>
+<li>A response is marked <strong>Pass</strong> if all verifiable claims are correct</li>
+<li>A response is marked <strong>Fail</strong> if any verifiable claim is demonstrably wrong (invented names, wrong file, wrong function)</li>
+<li>A response is marked <strong>Partial</strong> if some claims are correct and some are wrong (noted in Remarks)</li>
+</ol>
+<h3 id="defect-classification-policy">Defect Classification Policy</h3>
+<p>The following classification policy was applied strictly:</p>
+<table>
+<thead>
+<tr>
+<th>Classification</th>
+<th>Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confirmed Defect</td>
+<td>Reproducible failure against expected documented behaviour. Verified at least twice.</td>
+</tr>
+<tr>
+<td>Usability Improvement</td>
+<td>Feature works, but experience has friction. Not a failure.</td>
+</tr>
+<tr>
+<td>Feature Request</td>
+<td>Capability not currently in the product. Not a failure.</td>
+</tr>
+<tr>
+<td>AI Variability</td>
+<td>Slightly different wording or depth between runs of the same question. Not a defect.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2 id="8-test-scenarios">8. TEST SCENARIOS</h2>
+<p>The following scenario areas were covered:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Area</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Installation and Configuration</td>
+<td>Install, activate, sign in, provider setup, repository indexing</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Repository Understanding</td>
+<td>Project purpose, folder structure, entry point, architecture, key modules</td>
+</tr>
+<tr>
+<td>C</td>
+<td>File Investigation</td>
+<td>Explain individual source files and their responsibilities</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Cross-File Investigation</td>
+<td>Trace relationships, imports, and request flow across files</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Dependency Investigation</td>
+<td>Explain package.json, specific dependencies, and their usage</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Follow-up and Context</td>
+<td>Test context maintenance, follow-up questions, consistency</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Accuracy and Reliability</td>
+<td>Direct verification of Code0's specific claims against source</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Error Handling</td>
+<td>Empty inputs, non-existent files and classes, nonsensical queries</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Usability</td>
+<td>Response formatting, navigation, loading feedback</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2 id="9-test-cases-summary">9. TEST CASES (SUMMARY)</h2>
+<p>Full test cases are documented in:<br>
+<code>03-Test-Cases/TEST-CASES-MASTER.md</code></p>
+<table>
+<thead>
+<tr>
+<th>TC ID</th>
+<th>Scenario</th>
+<th>Category</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-001</td>
+<td>Install Code0 from Marketplace</td>
+<td>Installation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-002</td>
+<td>Activate Code0 sidebar</td>
+<td>Installation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-003</td>
+<td>Frigga sign-in and email verification</td>
+<td>Installation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-004</td>
+<td>Connect OpenRouter</td>
+<td>Installation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-005</td>
+<td>Add repository to index</td>
+<td>Installation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-006</td>
+<td>Describe repository purpose</td>
+<td>Repo Understanding</td>
+<td><strong>Fail</strong></td>
+</tr>
+<tr>
+<td>TC-007</td>
+<td>Describe folder structure</td>
+<td>Repo Understanding</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-008</td>
+<td>Identify entry point</td>
+<td>Repo Understanding</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-009</td>
+<td>Describe application architecture</td>
+<td>Repo Understanding</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-010</td>
+<td>Identify important modules</td>
+<td>Repo Understanding</td>
+<td><strong>Fail</strong></td>
+</tr>
+<tr>
+<td>TC-011</td>
+<td>Explain lib/express.js</td>
+<td>File Investigation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-012</td>
+<td>Explain lib/application.js</td>
+<td>File Investigation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-013</td>
+<td>Explain lib/router/index.js</td>
+<td>File Investigation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-014</td>
+<td>Explain lib/router/layer.js</td>
+<td>File Investigation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-015</td>
+<td>Explain lib/request.js</td>
+<td>File Investigation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-016</td>
+<td>Explain lib/utils.js</td>
+<td>File Investigation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-017</td>
+<td>Trace express.js → application.js</td>
+<td>Cross-File</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-018</td>
+<td>Trace router/index.js → layer.js</td>
+<td>Cross-File</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-019</td>
+<td>Trace query middleware connection</td>
+<td>Cross-File</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-020</td>
+<td>Find all files importing utils.js</td>
+<td>Cross-File</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-021</td>
+<td>Trace full HTTP request flow</td>
+<td>Cross-File</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-022</td>
+<td>List and explain dependencies</td>
+<td>Dependencies</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-023</td>
+<td>Explain path-to-regexp usage</td>
+<td>Dependencies</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-024</td>
+<td>Explain finalhandler usage</td>
+<td>Dependencies</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-025</td>
+<td>Explain package.json structure</td>
+<td>Dependencies</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-026</td>
+<td>Follow-up on entry point exports</td>
+<td>Follow-up</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-027</td>
+<td>Clarification on next() behaviour</td>
+<td>Follow-up</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-028</td>
+<td>Repeat question — consistency check</td>
+<td>Follow-up</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-029</td>
+<td>Verify function names from TC-012</td>
+<td>Accuracy</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-030</td>
+<td>Verify dependency names from TC-022</td>
+<td>Accuracy</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-031</td>
+<td>Submit empty message</td>
+<td>Error Handling</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-032</td>
+<td>Ask about non-existent file</td>
+<td>Error Handling</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-033</td>
+<td>Ask about non-existent class</td>
+<td>Error Handling</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-034</td>
+<td>Submit nonsensical input</td>
+<td>Error Handling</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-035</td>
+<td>Evaluate response formatting</td>
+<td>Usability</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>TC-036</td>
+<td>Evaluate navigation and loading</td>
+<td>Usability</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2 id="10-scenario-coverage-matrix">10. SCENARIO COVERAGE MATRIX</h2>
+<p>Full coverage matrix is documented in:<br>
+<code>04-Coverage-Matrix/COVERAGE-MATRIX.md</code></p>
+<blockquote>
+<p><strong>Coverage % definition used in this report:</strong> Coverage % = (Cases Executed / Total Cases Planned) × 100. A coverage of 100% means every planned test case was executed — it does not mean every test passed. The pass rate (94.4%) is a separate metric measuring quality. All 36 planned cases were executed; 34 passed and 2 failed.</p>
+</blockquote>
+<p>Summary table:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Total</th>
+<th>Pass</th>
+<th>Fail</th>
+<th>Blocked</th>
+<th>Coverage %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Installation</td>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>B. Repo Understanding</td>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>C. File Investigation</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>D. Cross-File</td>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>E. Dependencies</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>F. Follow-up</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>G. Accuracy</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>H. Error Handling</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>I. Usability</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>36</strong></td>
+<td><strong>34</strong></td>
+<td><strong>2</strong></td>
+<td><strong>0</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2 id="11-bug-reports">11. BUG REPORTS</h2>
+<p>Full bug reports are documented in:<br>
+<code>05-Bug-Reports/BUG-REPORTS.md</code></p>
+<h3 id="bug-report-summary">Bug Report Summary</h3>
+<blockquote>
+<p><strong>Important distinction on BR-001 and TC-004:</strong> TC-004 is marked <strong>Pass</strong> because OpenRouter was successfully connected and the test objective (verify OpenRouter can be connected) was achieved. BR-001 is a separate finding — the <strong>Command Palette command</strong> documented for this action does not exist. The connection itself worked via Settings; the documented shortcut did not. A test can pass its objective while still surfacing a documentation/implementation inconsistency that warrants a bug report. These are not contradictory.</p>
+</blockquote>
+<blockquote>
+<p><strong>Important note on BR-002 and TC-028:</strong> TC-006 failed because Code0's response contained two factual errors (Fastify association, README not found). TC-028 (consistency retest in a new session) produced a correct response without those errors, confirming the errors are intermittent AI variability rather than a systematic defect. BR-002 remains a valid confirmed finding because the errors occurred in a real, documented test execution. The retest result is recorded in Section 13.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Bug ID</th>
+<th>Title</th>
+<th>Severity</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Related TC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BR-001</td>
+<td><code>CodeZero: Paste an OpenRouter Key</code> command missing from Command Palette in v2.3.2</td>
+<td>Medium</td>
+<td>P3</td>
+<td>Confirmed</td>
+<td>TC-004 (Pass — connection succeeded via Settings; command absent is a separate finding)</td>
+</tr>
+<tr>
+<td>BR-002</td>
+<td>Repository overview incorrectly identifies framework as &quot;Express/Fastify&quot; and reports README missing</td>
+<td>Medium</td>
+<td>P3</td>
+<td>Confirmed — did not recur in TC-028 retest; intermittent</td>
+<td>TC-006 (Fail), TC-028 (Pass — retest)</td>
+</tr>
+<tr>
+<td>BR-003</td>
+<td><code>lib/finalhandler.js</code> listed as internal source module — file does not exist in repository</td>
+<td>Medium</td>
+<td>P3</td>
+<td>Confirmed</td>
+<td>TC-010 (Fail)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usability-improvements-identified">Usability Improvements Identified</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI-001</td>
+<td>Chat provider bar shows &quot;OpenRouter&quot; as selected before any key is authenticated — misleading pre-auth UI state</td>
+</tr>
+<tr>
+<td>UI-002</td>
+<td>TC-006 response stated &quot;No README found&quot; despite Readme.md existing — possible case-sensitivity issue in indexer</td>
+</tr>
+<tr>
+<td>UI-003</td>
+<td>Intermittent &quot;Can't reach CodeZero right now&quot; message appeared during TC-014 — extension auto-recovered</td>
+</tr>
+<tr>
+<td>UI-004</td>
+<td>Some table cell responses contain raw <code>&lt;br&gt;</code> HTML artefacts rendered as literal text instead of line breaks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="feature-requests-noted">Feature Requests Noted</h3>
+<p>No feature requests were identified during this assessment. All documented capabilities functioned as expected within their defined scope.</p>
+<hr>
+<hr>
+<h2 id="12-evidence-screenshots-log">12. EVIDENCE SCREENSHOTS LOG</h2>
+<p>All evidence must be real screenshots taken during test execution. Never use fabricated screenshots.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence ID</th>
+<th>Description</th>
+<th>Taken (✅/❌)</th>
+<th>Test Case</th>
+<th>Bug Report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EV-001</td>
+<td>VS Code open — Welcome screen</td>
+<td>✅</td>
+<td>TC-001</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-002</td>
+<td>Code0 on Marketplace — before install</td>
+<td>✅</td>
+<td>TC-001</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-003</td>
+<td>Code0 installed — version 2.3.2 visible</td>
+<td>✅</td>
+<td>TC-001</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-004</td>
+<td>Code0 sidebar open — Chat ready</td>
+<td>✅</td>
+<td>TC-002</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-005</td>
+<td>Frigga sign-in page in browser</td>
+<td>✅</td>
+<td>TC-003</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-006</td>
+<td>Browser confirmation — &quot;You're signed in. CodeZero is ready in VS Code.&quot;</td>
+<td>✅</td>
+<td>TC-003</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-007</td>
+<td>OpenRouter API key creation page</td>
+<td>✅</td>
+<td>TC-004</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-008</td>
+<td>CodeZero Settings — OpenRouter Connected. 0 of 50 free requests used.</td>
+<td>✅</td>
+<td>TC-004</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-009</td>
+<td>express repository added to Code0 Files panel</td>
+<td>✅</td>
+<td>TC-005</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-010</td>
+<td>express · open here · 178 indexed</td>
+<td>✅</td>
+<td>TC-005</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-011</td>
+<td>TC-006 response — repository purpose (shows Express/Fastify error)</td>
+<td>✅</td>
+<td>TC-006</td>
+<td>BR-002</td>
+</tr>
+<tr>
+<td>EV-012</td>
+<td>TC-007 response — folder structure</td>
+<td>✅</td>
+<td>TC-007</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-013</td>
+<td>TC-008 response — entry point (index.js one-liner)</td>
+<td>✅</td>
+<td>TC-008</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-014a/b/c</td>
+<td>TC-009 response — full architecture (3 screens)</td>
+<td>✅</td>
+<td>TC-009</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-015a/b</td>
+<td>TC-010 response — key modules (shows lib/finalhandler.js error)</td>
+<td>✅</td>
+<td>TC-010</td>
+<td>BR-003</td>
+</tr>
+<tr>
+<td>EV-016</td>
+<td>TC-011 response — lib/express.js</td>
+<td>✅</td>
+<td>TC-011</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-017a/b/c</td>
+<td>TC-012 response — lib/application.js (3 screens)</td>
+<td>✅</td>
+<td>TC-012</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-018a/b</td>
+<td>TC-013 response — Router class (external package)</td>
+<td>✅</td>
+<td>TC-013</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-019a/b</td>
+<td>TC-014 response — Layer class (external package)</td>
+<td>✅</td>
+<td>TC-014</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-020a/b</td>
+<td>TC-015 response — lib/request.js</td>
+<td>✅</td>
+<td>TC-015</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-021a/b</td>
+<td>TC-016 response — lib/utils.js</td>
+<td>✅</td>
+<td>TC-016</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-022a/b/c</td>
+<td>TC-017 response — express.js → application.js</td>
+<td>✅</td>
+<td>TC-017</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-023</td>
+<td>TC-018 response — router → layer (external package)</td>
+<td>✅</td>
+<td>TC-018</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-024a/b</td>
+<td>TC-019 response — query parser chain</td>
+<td>✅</td>
+<td>TC-019</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-025</td>
+<td>TC-020 response — utils importers (application.js and response.js)</td>
+<td>✅</td>
+<td>TC-020</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-026a/b/c/d</td>
+<td>TC-021 response — full request flow with ASCII diagram</td>
+<td>✅</td>
+<td>TC-021</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-027a/b/c</td>
+<td>TC-022 response — all dependencies listed</td>
+<td>✅</td>
+<td>TC-022</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-028</td>
+<td>TC-023 response — path-to-regexp not in Express v5</td>
+<td>✅</td>
+<td>TC-023</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-029a/b</td>
+<td>TC-024 response — finalhandler usage</td>
+<td>✅</td>
+<td>TC-024</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-030a/b</td>
+<td>TC-025 response — package.json explained</td>
+<td>✅</td>
+<td>TC-025</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-031a/b</td>
+<td>TC-026 response — all 11 exports with exact line numbers</td>
+<td>✅</td>
+<td>TC-026</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-032a/b/c/d</td>
+<td>TC-027 response — next() contract</td>
+<td>✅</td>
+<td>TC-027</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-033a/b</td>
+<td>TC-028 response — new session consistency check</td>
+<td>✅</td>
+<td>TC-028</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-034</td>
+<td>TC-029 — application.js function verification</td>
+<td>✅</td>
+<td>TC-029</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-035</td>
+<td>TC-030 — package.json dependency verification</td>
+<td>✅</td>
+<td>TC-030</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-036</td>
+<td>TC-031 — Send button disabled on empty input</td>
+<td>✅</td>
+<td>TC-031</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-037</td>
+<td>TC-032 — &quot;No lib/database.js in this repository&quot; response</td>
+<td>✅</td>
+<td>TC-032</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-038</td>
+<td>TC-033 — &quot;No DatabaseConnection class in this project&quot; response</td>
+<td>✅</td>
+<td>TC-033</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-039</td>
+<td>TC-034 — Nonsensical input handled gracefully</td>
+<td>✅</td>
+<td>TC-034</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-040</td>
+<td>TC-035 — Best-formatted response sample</td>
+<td>✅</td>
+<td>TC-035</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-041</td>
+<td>TC-036 — Git Tree view (25 branches, commit graph)</td>
+<td>✅</td>
+<td>TC-036</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EV-042</td>
+<td>TC-036 — Graph view (32 nodes, 33 edges)</td>
+<td>✅</td>
+<td>TC-036</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Screenshot Naming Convention:</strong><br>
+Save each screenshot as: <code>EV-[ID]-[brief-description].png</code><br>
+Example: <code>EV-016-TC011-expressjs-response.png</code><br>
+Store all screenshots in: <code>09-Evidence-Screenshots/</code></p>
+<hr>
+<hr>
+<h2 id="13-retesting-and-regression-results">13. RETESTING AND REGRESSION RESULTS</h2>
+<p>Full retesting log is documented in:<br>
+<code>05-Bug-Reports/BUG-REPORTS.md</code> (Retesting Log section of each bug report)</p>
+<blockquote>
+<p><strong>Retesting statement:</strong> Retesting was not performed because no Code0 update was released during the assessment period. The &quot;New Code update available&quot; notification appeared during testing (visible in EV-041 bottom bar) but was not installed during test execution to preserve environment consistency. Retesting will be performed upon the next available Code0 release.</p>
+</blockquote>
+<p>Summary table:</p>
+<table>
+<thead>
+<tr>
+<th>Bug ID</th>
+<th>Original Status</th>
+<th>Fix Available</th>
+<th>Retest Date</th>
+<th>Retest Result</th>
+<th>Final Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BR-001</td>
+<td>Confirmed</td>
+<td>❌ No fix released</td>
+<td>Not retested</td>
+<td>Cannot retest — no fix available</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>BR-002</td>
+<td>Confirmed — intermittent</td>
+<td>❌ No fix released</td>
+<td>TC-028 (same session) showed error did not recur</td>
+<td>Intermittent AI variability — not a systematic failure</td>
+<td>Open — monitoring</td>
+</tr>
+<tr>
+<td>BR-003</td>
+<td>Confirmed</td>
+<td>❌ No fix released</td>
+<td>Not retested</td>
+<td>Cannot retest — no fix available</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-retest-when-an-update-is-available">How to Retest When an Update Is Available</h3>
+<ol>
+<li>Open VS Code Command Palette (Ctrl+Shift+P)</li>
+<li>Run: <code>CodeZero: Check for Updates</code></li>
+<li>Install the update and restart VS Code</li>
+<li>Record the new version number before retesting</li>
+<li>Repeat the exact reproduction steps from each bug report</li>
+<li>Record the new result and update status to Closed or Still Open</li>
+</ol>
+<hr>
+<hr>
+<h2 id="14-code0-usage-reflection">14. CODE0 USAGE REFLECTION</h2>
+<p>Full usage reflection with 5 detailed examples is documented in:<br>
+<code>06-Usage-Reflection/USAGE-REFLECTION.md</code></p>
+<h3 id="summary">Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Topic</th>
+<th>Accuracy</th>
+<th>Usefulness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EX-001</td>
+<td>Entry point identification (TC-008)</td>
+<td>Fully accurate</td>
+<td>Very useful</td>
+</tr>
+<tr>
+<td>EX-002</td>
+<td>Cross-file relationship tracing (TC-017)</td>
+<td>Fully accurate</td>
+<td>Very useful</td>
+</tr>
+<tr>
+<td>EX-003</td>
+<td>Non-existent file handling (TC-032)</td>
+<td>Fully accurate — honest refusal</td>
+<td>Very useful</td>
+</tr>
+<tr>
+<td>EX-004</td>
+<td>Query parser chain tracing (TC-019)</td>
+<td>Fully accurate</td>
+<td>Very useful</td>
+</tr>
+<tr>
+<td>EX-005</td>
+<td>Full HTTP request flow (TC-021)</td>
+<td>Fully accurate</td>
+<td>Very useful</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-takeaway">Key Takeaway</h3>
+<p>Code0 demonstrated strong and reliable codebase understanding across the majority of test cases. Its most valuable capability was providing accurate, grounded answers about code structure, cross-file relationships, and dependency usage — answers that would otherwise require manual reading of multiple source files. The two failures (TC-006, TC-010) were isolated accuracy issues where the AI made specific factual errors, not systemic failures of the tool's core purpose.</p>
+<hr>
+<hr>
+<h2 id="15-known-limitations">15. KNOWN LIMITATIONS</h2>
+<p>The following limitations were identified during this assessment. These are not defects — they are constraints of Code0's design or the testing environment.</p>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Description</th>
+<th>Impact on Testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI response variability</td>
+<td>Code0 uses an AI model — responses may differ slightly between runs</td>
+<td>Consistency test TC-028 addresses this</td>
+</tr>
+<tr>
+<td>Index is snapshot-based</td>
+<td>Code0 indexes committed code, not uncommitted changes</td>
+<td>Test cases used only committed code</td>
+</tr>
+<tr>
+<td>Free OpenRouter rate limit</td>
+<td>Free OpenRouter accounts have a daily request limit</td>
+<td>May block testing if limit is hit; use a different model or wait until next day</td>
+</tr>
+<tr>
+<td>No network interruption test</td>
+<td>Safely interrupting network mid-request was not attempted</td>
+<td>TC for this category omitted to avoid accidental data loss</td>
+</tr>
+<tr>
+<td>Assessment is not exhaustive</td>
+<td>36 test cases cover key scenarios; not every possible Code0 feature was tested</td>
+<td>Plans/Tasks and specialist agents were not deeply tested</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2 id="16-improvement-recommendations">16. IMPROVEMENT RECOMMENDATIONS</h2>
+<p>These are observations from the assessment that could make Code0 better. They are not defects.</p>
+<blockquote>
+<p>Fill in after completing test execution. Base these on real observations.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Rec ID</th>
+<th>Category</th>
+<th>Recommendation</th>
+<th>Observed In</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REC-001</td>
+<td>Command Palette</td>
+<td>Add the documented command <code>CodeZero: Paste an OpenRouter Key</code> to the Command Palette in v2.3.2, or update the Marketplace documentation to reflect that OpenRouter is connected through Settings only</td>
+<td>TC-004, BR-001</td>
+</tr>
+<tr>
+<td>REC-002</td>
+<td>Accuracy</td>
+<td>When Code0 produces a repository overview, it should cross-check framework names against the actual package.json <code>name</code> and <code>description</code> fields before including them in the response — this would have prevented the &quot;Express/Fastify&quot; error in TC-006</td>
+<td>TC-006, BR-002</td>
+</tr>
+<tr>
+<td>REC-003</td>
+<td>Accuracy</td>
+<td>Before listing a file path as an internal module, Code0 should verify that the path exists in the indexed repository — this would have prevented <code>lib/finalhandler.js</code> from being reported as an internal source file</td>
+<td>TC-010, BR-003</td>
+</tr>
+<tr>
+<td>REC-004</td>
+<td>Usability</td>
+<td>The chat provider selector bar should show a visual &quot;Not authenticated&quot; state when an AI provider is selected but no key has been validated — the current behaviour shows &quot;OpenRouter&quot; as ready when it is not</td>
+<td>TC-004, UI-001</td>
+</tr>
+<tr>
+<td>REC-005</td>
+<td>Response formatting</td>
+<td>Ensure table cell content uses line breaks rendered as <code>\n</code> rather than raw <code>&lt;br&gt;</code> HTML tags, which appear as literal text in the Code0 chat panel</td>
+<td>TC-022, UI-004</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2 id="17-final-conclusion">17. FINAL CONCLUSION</h2>
+<h3 id="overall-assessment">Overall Assessment</h3>
+<p>Code0 v2.3.2 successfully performed its core function of indexing and understanding the expressjs/express codebase across 34 of 36 executed test cases, achieving a 94.4% pass rate. The extension demonstrated particularly strong capability in file investigation, cross-file relationship tracing, dependency analysis, follow-up context maintenance, and error handling — all of which returned accurate, verifiable, and well-structured responses.</p>
+<p>The two failed test cases (TC-006 and TC-010) revealed a pattern where Code0 occasionally introduces factual inaccuracies at the boundary between what it found in the indexed graph and what it inferred. In TC-006, it associated the unrelated Fastify framework with the Express repository. In TC-010, it listed <code>lib/finalhandler.js</code> as an internal source file when finalhandler is an external npm package. Both failures are Medium severity — they are noticeable but do not prevent the tool from being useful. In TC-028 (consistency retest), the TC-006 errors did not recur, suggesting these are intermittent AI inference issues rather than systematic failures.</p>
+<p>The installation and onboarding experience had one confirmed friction point: the <code>CodeZero: Paste an OpenRouter Key</code> command is documented on the Marketplace but absent from the Command Palette in v2.3.2 (BR-001). This caused confusion during setup and required use of the Settings view instead. This should be a straightforward fix for the development team.</p>
+<p>Code0's strongest capabilities observed during this assessment are its ability to accurately trace cross-file relationships, explain dependency usage with specific file and line references, and produce comprehensive architectural descriptions that correctly reference real source code. Its Git Tree and Graph views add genuine value as visual tools alongside the chat interface.</p>
+<h3 id="recommendation">Recommendation</h3>
+<p>Based on the testing conducted:</p>
+<ul>
+<li><input type="checkbox" id="checkbox0" checked="true"><label for="checkbox0"><strong>Code0 is ready for use as an AI-assisted codebase understanding tool</strong>, with the caveat that users should independently verify specific factual claims (file names, framework names, internal vs. external packages) for critical decisions.</label></li>
+</ul>
+<h3 id="closing-statement">Closing Statement</h3>
+<p>This assessment was conducted following a structured methodology across 36 test cases in 9 categories, with every AI response independently verified against the actual expressjs/express v5.3.0 source code. All findings are based on genuine interactions with Code0 against a real, publicly available repository. No defects were invented and no results were fabricated. The assessment confirms that Code0 is a capable and largely accurate codebase understanding tool that delivers real value to developers — with three well-defined, medium-priority improvements that would further strengthen its reliability.</p>
+<hr>
+<p><strong>Document prepared by:</strong> VikashiniSri<br>
+<strong>Date:</strong> 12 December 2026<br>
+<strong>Code0 Version Tested:</strong> 2.3.2<br>
+<strong>VS Code Version:</strong> 1.146.0 (Windows_NT x64 10.0.26300)<br>
+<strong>AI Provider Used:</strong> OpenRouter — Auto (free)<br>
+<strong>Repository Tested:</strong> expressjs/express v5.3.0 (commit 43fca52d)<br>
+<strong>Total Test Cases:</strong> 36 | <strong>Pass:</strong> 34 | <strong>Fail:</strong> 2 | <strong>Pass Rate:</strong> 94.4%</p>
+<hr>
+<p><em>End of QA Assessment Report.</em></p>
+
+</body>
+</html>

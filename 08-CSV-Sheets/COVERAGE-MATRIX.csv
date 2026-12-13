@@ -1,0 +1,19 @@
+Coverage % Definition,Coverage % = Cases Executed divided by Total Cases Planned x 100. 100% coverage means every planned case was executed — NOT that every case passed. Pass Rate is a separate metric.,,,,,,,
+,,,,,,,
+Category,Scenarios Tested,TC IDs,Total Cases,Pass,Fail,Blocked,Coverage %,Pass Rate %
+A. Installation and Configuration,"Extension install, Activation, Frigga sign-in, OpenRouter connection, Repository indexing",TC-001 to TC-005,5,5,0,0,100%,100%
+B. Repository Understanding,"Project purpose, Folder structure, Entry point, Architecture, Key modules",TC-006 to TC-010,5,3,2,0,100%,60%
+C. File Investigation,"lib/express.js, application.js, router/index.js, router/layer.js, request.js, utils.js",TC-011 to TC-016,6,6,0,0,100%,100%
+D. Cross-File Investigation,"express→application link, router→layer link, query middleware, utils importers, request flow",TC-017 to TC-021,5,5,0,0,100%,100%
+E. Dependency Investigation,"All dependencies, path-to-regexp, finalhandler, package.json structure",TC-022 to TC-025,4,4,0,0,100%,100%
+F. Follow-up and Context,"Follow-up on entry point, Clarification on next(), Consistency check",TC-026 to TC-028,3,3,0,0,100%,100%
+G. Accuracy and Reliability,"Function name verification, Dependency name verification",TC-029 to TC-030,2,2,0,0,100%,100%
+H. Error Handling,"Empty input, Non-existent file, Non-existent class, Nonsensical input",TC-031 to TC-034,4,4,0,0,100%,100%
+I. Usability,"Response formatting, Navigation and loading feedback",TC-035 to TC-036,2,2,0,0,100%,100%
+TOTALS,All 9 categories covered,TC-001 to TC-036,36,34,2,0,100%,94.4%
+,,,,,,,
+Notes,,,,,,,
+"Coverage 100% means all 36 planned cases were executed. No cases were blocked.",,,,,,,
+"Pass Rate 94.4% means 34 of 36 executed cases passed.",,,,,,,
+"Two failures: TC-006 (Express/Fastify fabrication — BR-002) and TC-010 (lib/finalhandler.js fabrication — BR-003).",,,,,,,
+"Category B has 60% pass rate because 2 of 5 cases failed.",,,,,,,
