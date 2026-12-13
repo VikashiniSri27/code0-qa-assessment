@@ -45,7 +45,7 @@ Fill this table in after completing each step. This becomes your official enviro
 | Repository URL              | https://github.com/expressjs/express |
 | Installation Date           | 12 December 2026               |
 | AI Provider Used            | OpenRouter (free) — Auto (free)|
-| Frigga Account Email        | vikashini6327@gmail.com        |
+| Frigga Account Email        | [email protected]        |
 
 ---
 
@@ -230,7 +230,7 @@ Use this log to track every screenshot you take.
 | EV-005      | Frigga sign-in page in browser                        | ✅           | TC-003                 |
 | EV-006      | Code0 sidebar after successful sign-in                | ✅ (browser confirmation — "You're signed in") | TC-003 |
 | EV-007      | OpenRouter keys page — key created at openrouter.ai/keys | ✅        | TC-004                 |
-| EV-008      | CodeZero Settings — OpenRouter Connected. 0 of 50 free requests used. Account: VikashiniSri (vikashini6327@gmail.com) | ✅ | TC-004 |
+| EV-008      | CodeZero Settings — OpenRouter Connected. 0 of 50 free requests used. Account: VikashiniSri ([email protected]) | ✅ | TC-004 |
 | EV-009      | express repository open in VS Code Explorer           | ✅           | TC-005                 |
 | EV-010      | Indexing status — express · 178 indexed               | ✅           | TC-005                 |
 | EV-011      | First Code0 chat response                             |              |                        |
@@ -254,3 +254,4 @@ Use this log to track every screenshot you take.
 ---
 
 *Document ends. Proceed to Repository Selection after completing all setup steps.*
+

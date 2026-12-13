@@ -44,11 +44,22 @@ Code0-QA-Assessment/
 │   └── USABILITY-AND-FEATURE-LOG.csv   ← 4 usability findings (Excel)
 │
 ├── 09-Evidence-Screenshots/
-│   └── [EV-002 to EV-042 screenshots]   ← Screenshots taken during test execution
+│   ├── EVIDENCE-INDEX.md                ← Full list of all 63 evidence items with descriptions
+│   └── Code0_Evidence_Screenshots.docx ← All 63 screenshots embedded (download to view)
 │
 └── 10-Retesting/
     └── RETESTING-REPORT.md              ← Retesting status for all 3 confirmed bugs
 ```
+
+---
+
+## EVIDENCE SCREENSHOTS
+
+All 63 screenshots are stored in `09-Evidence-Screenshots/Code0_Evidence_Screenshots.docx`.
+
+> **To view screenshots:** GitHub cannot preview Word documents. Click `Code0_Evidence_Screenshots.docx` on GitHub then click **Download**. Open in Microsoft Word or Google Docs to view all 63 labelled screenshots.
+
+The `EVIDENCE-INDEX.md` file in the same folder lists every evidence item with its ID, description, and linked test case.
 
 ---
 
@@ -71,11 +82,11 @@ Code0-QA-Assessment/
 | TC-010 | Code0 listed lib/finalhandler.js as internal source file (does not exist) | BR-003 |
 
 ### Confirmed Bugs
-| ID | Title | Severity |
-|----|-------|----------|
-| BR-001 | `CodeZero: Paste an OpenRouter Key` command missing from Command Palette in v2.3.2 | Medium/P3 |
-| BR-002 | Repository overview incorrectly identifies framework as "Express/Fastify" | Medium/P3 |
-| BR-003 | lib/finalhandler.js listed as internal module — file does not exist | Medium/P3 |
+| ID | Title | Severity | Note |
+|----|-------|----------|------|
+| BR-001 | `CodeZero: Paste an OpenRouter Key` command missing from Command Palette in v2.3.2 | Medium/P3 | TC-004 is PASS because OpenRouter was connected successfully via Settings. BR-001 is a separate finding — the documented Command Palette shortcut does not exist. Connection worked; documented command did not. |
+| BR-002 | Repository overview incorrectly identifies framework as "Express/Fastify" | Medium/P3 | Intermittent — did not recur in TC-028 consistency retest. Classified as intermittent AI variability. Not fixed — still open and monitored. |
+| BR-003 | lib/finalhandler.js listed as internal module — file does not exist | Medium/P3 | Confirmed — lib/ contains only 6 files. finalhandler is an external npm package. |
 
 ---
 
@@ -106,7 +117,7 @@ Code0-QA-Assessment/
 | 17-section QA report | 07-Final-Report/QA-ASSESSMENT-REPORT.md | ✅ Complete |
 | Excel-compatible test case sheet | 08-CSV-Sheets/TEST-CASES.csv | ✅ Complete |
 | Excel-compatible bug report sheet | 08-CSV-Sheets/BUG-REPORTS.csv | ✅ Complete |
-| Screenshot evidence | 09-Evidence-Screenshots/ | ✅ Screenshots added |
+| Screenshot evidence | 09-Evidence-Screenshots/Code0_Evidence_Screenshots.docx (download to view — 63 screenshots) | ✅ Complete |
 | Retesting report | 10-Retesting/RETESTING-REPORT.md | ✅ Complete |
 
 

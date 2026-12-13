@@ -172,7 +172,7 @@ For this assessment, **OpenRouter — Auto (free)** was used.
 | Internet Connection | Connected |
 | Assessment Start Date | 12 December 2026 |
 | Assessment End Date | 12 December 2026 |
-| Frigga Account | vikashini6327@gmail.com |
+| Frigga Account | [email protected] |
 | Organisation Name | [your Frigga organisation name] |
 
 ---
@@ -613,3 +613,4 @@ This assessment was conducted following a structured methodology across 36 test 
 ---
 
 *End of QA Assessment Report.*
+
