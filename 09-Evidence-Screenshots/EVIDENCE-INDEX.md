@@ -4,7 +4,9 @@
 **Date:** 12 December 2026
 **Total Evidence Items:** 63
 
-All screenshots are stored in this folder. They were captured during live test execution on 12 December 2026 against Code0 v2.3.2 using the expressjs/express v5.3.0 repository.
+> **📥 To view all screenshots:** Download `Code0_Evidence_Screenshots.docx` from this folder. GitHub cannot preview Word documents directly — click the file name on GitHub then click **Download** to open it. All 63 screenshots are inside the document, labelled by Evidence ID.
+
+All screenshots were captured during live test execution on 12 December 2026 against Code0 v2.3.2 using the expressjs/express v5.3.0 repository.
 
 ---
 
